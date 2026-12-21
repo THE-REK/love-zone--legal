@@ -30,6 +30,13 @@ footer a{color:#5B4C7D;margin:0 8px}
 </main>
 <script>
 // Show only the store that matches the phone; both stay visible on desktop or without JavaScript.
+// ?c=<campaign>&s=<source> retags the store links, so each ad's installs are counted apart.
+var q = new URLSearchParams(location.search), c = q.get('c'), s = q.get('s');
+if (/^[a-z0-9_]{1,30}$/.test(c || '')) ['ios', 'android'].forEach(function (id) {
+  var a = document.getElementById(id);
+  a.href = a.href.replace(/tiktok_us_imissyou_dec22/, c);
+  if (/^[a-z]{1,20}$/.test(s || '')) a.href = a.href.replace('utm_source%3Dtiktok', 'utm_source%3D' + s);
+});
 var ua = navigator.userAgent;
 if (/android/i.test(ua)) document.getElementById('ios').style.display = 'none';
 else if (/iphone|ipad|ipod/i.test(ua)) document.getElementById('android').style.display = 'none';
